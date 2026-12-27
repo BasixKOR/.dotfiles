@@ -37,6 +37,8 @@
 	useHttpPath = true
 [init]
 	defaultBranch = main
+[checkout]
+	workers = 0
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
