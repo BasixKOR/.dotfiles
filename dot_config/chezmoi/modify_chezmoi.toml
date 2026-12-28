@@ -1,0 +1,23 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $cfg := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $cfg = fromToml .chezmoi.stdin -}}
+{{- end -}}
+{{- $before := toJson $cfg -}}
+
+{{- if lookPath "age" -}}
+{{-   $cfg = setValueAtPath "encryption" "age" $cfg -}}
+{{- end -}}
+{{- if ne .chezmoi.os "windows" -}}
+{{-   $cfg = setValueAtPath "hooks.add.post.command" (joinPath .chezmoi.sourceDir ".chezmoihooks/split-pi-settings.sh") $cfg -}}
+{{- end -}}
+{{- if lookPath "nvim" -}}
+{{-   $cfg = setValueAtPath "merge.command" "nvim" $cfg -}}
+{{-   $cfg = setValueAtPath "merge.args" (list "-d" `{{ .Destination }}` `{{ .Source }}` `{{ .Target }}`) $cfg -}}
+{{- end -}}
+
+{{- if eq $before (toJson $cfg) -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   toToml $cfg -}}
+{{- end -}}
