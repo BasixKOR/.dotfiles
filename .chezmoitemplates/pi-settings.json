@@ -1,5 +1,5 @@
 {
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultProvider": "anthropic",
   "defaultThinkingLevel": "high",
   "enabledModels": [
@@ -23,16 +23,7 @@
     "synthetic/hf:deepseek-ai/DeepSeek-V4.1-Flash",
     "synthetic/hf:moonshotai/Kimi-K3",
     "synthetic/hf:Qwen/Qwen3.8-27B",
-    "synthetic/hf:zai-org/GLM-4.7-Flash",
-    "antigravity/gemini-3.8-flash",
-    "antigravity/gemini-3.7-flash",
-    "antigravity/gemini-3.6-flash",
-    "antigravity/gemini-3.5-flash",
-    "antigravity/gemini-3-flash",
-    "antigravity/claude-opus-4-6",
-    "antigravity/claude-sonnet-4-6",
-    "antigravity/gemini-3.1-pro",
-    "antigravity/gemini-2.5-pro"
+    "synthetic/hf:zai-org/GLM-4.7-Flash"
   ],
   "packages": [
     "git:github.com/paoloanzn/pi-black",
