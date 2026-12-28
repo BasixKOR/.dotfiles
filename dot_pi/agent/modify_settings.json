@@ -1,0 +1,14 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $cfg := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $cfg = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $before := toJson $cfg -}}
+{{- range $key, $value := includeTemplate "pi-settings.json" | fromJson -}}
+{{-   $_ := set $cfg $key $value -}}
+{{- end -}}
+{{- if eq $before (toJson $cfg) -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   toPrettyJson $cfg -}}
+{{- end -}}
