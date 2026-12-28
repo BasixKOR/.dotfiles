@@ -1,6 +1,10 @@
 {{- if lookPath "age" -}}
 encryption = "age"
 {{- end }}
+{{- if ne .chezmoi.os "windows" }}
+[hooks.add.post]
+    command = {{ joinPath .chezmoi.sourceDir ".chezmoihooks/split-pi-settings.sh" | quote }}
+{{- end }}
 {{- if lookPath "nvim" }}
 [merge]
     command = "nvim"

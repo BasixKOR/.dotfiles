@@ -1,37 +1,7 @@
 {
-  "lastChangelogVersion": "1.2.0",
-  "theme": "dark/dark",
-  "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-5-5",
+  "defaultProvider": "anthropic",
   "defaultThinkingLevel": "high",
-  "packages": [
-    "git:github.com/paoloanzn/pi-black",
-    {
-      "source": "npm:@aliou/pi-synthetic",
-      "extensions": [
-        "-extensions/quota-warnings/index.ts",
-        "-extensions/web-search/index.ts",
-        "-extensions/usage-status/index.ts",
-        "-extensions/sub-bar-integration/index.ts",
-        "-extensions/command-quotas/index.ts"
-      ]
-    },
-    "npm:@tintinweb/pi-subagents",
-    {
-      "source": "npm:pi-antigravity",
-      "extensions": [
-        "-src/features/google-search.ts"
-      ]
-    },
-    "npm:@narumitw/pi-btw",
-    "npm:pi-advisor-flow"
-  ],
-  "skills": [
-    "!skills/synced/**"
-  ],
-  "warnings": {
-    "anthropicExtraUsage": false
-  },
   "enabledModels": [
     "anthropic/claude-fable-5-1",
     "anthropic/claude-opus-4-6",
@@ -63,5 +33,34 @@
     "antigravity/claude-sonnet-4-6",
     "antigravity/gemini-3.1-pro",
     "antigravity/gemini-2.5-pro"
-  ]
+  ],
+  "packages": [
+    "git:github.com/paoloanzn/pi-black",
+    {
+      "extensions": [
+        "-extensions/quota-warnings/index.ts",
+        "-extensions/web-search/index.ts",
+        "-extensions/usage-status/index.ts",
+        "-extensions/sub-bar-integration/index.ts",
+        "-extensions/command-quotas/index.ts"
+      ],
+      "source": "npm:@aliou/pi-synthetic"
+    },
+    "npm:@tintinweb/pi-subagents",
+    {
+      "extensions": [
+        "-src/features/google-search.ts"
+      ],
+      "source": "npm:pi-antigravity"
+    },
+    "npm:@narumitw/pi-btw",
+    "npm:pi-advisor-flow"
+  ],
+  "skills": [
+    "!skills/synced/**"
+  ],
+  "theme": "dark/dark",
+  "warnings": {
+    "anthropicExtraUsage": false
+  }
 }
